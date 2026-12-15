@@ -284,7 +284,8 @@ def main():
             entry['about_error'] = f'about.json is not valid: {e}'
         entries.append(entry)
     items = [it for it in (check_book(e, errors, warnings) for e in entries) if it]
-    items.sort(key=lambda it: (str(it['entry'].get('added') or ''), plain((it['book'].get('meta') or {}).get('title'))), reverse=True)
+    items.sort(key=lambda it: plain((it['book'].get('meta') or {}).get('title')).lower())  # A to Z ...
+    items.sort(key=lambda it: str(it['entry'].get('added') or ''), reverse=True)  # ... within each date, newest date first
     for w in warnings:
         print('WARN ', w)
     for e in errors:

@@ -11,9 +11,9 @@ Every book is a single HTML file that works on a phone or a PC. Each has explana
 <!-- BOOKS:START -->
 | Book | Subject | Purpose | Chapters | Read | Added by |
 |---|---|---|:---:|---|---|
-| **Statistics You Actually Use**<br>Averages, probability and spotting misleading graphs: the parts of statistics that show up in the news, at the doctor's… | Statistics | For interest | 9 | [Read online](https://atharva557.github.io/book-library/books/stats-you-actually-use/) · [HTML file](https://github.com/atharva557/book-library/blob/main/books/stats-you-actually-use/index.html) | [@atharva557](https://github.com/atharva557) |
-| **How Large Language Models Work**<br>From next-word prediction to chat assistants: tokens, embeddings, attention, training, sampling and the limits, with… | Artificial intelligence | For interest | 10 | [Read online](https://atharva557.github.io/book-library/books/how-llms-work/) · [HTML file](https://github.com/atharva557/book-library/blob/main/books/how-llms-work/index.html) | [@atharva557](https://github.com/atharva557) |
 | **AI Agents from Zero**<br>What an agent really is, how the loop works, and how to build one that does not fall over. No background needed. | AI agents and LLM applications | For work | 10 | [Read online](https://atharva557.github.io/book-library/books/ai-agents/) · [HTML file](https://github.com/atharva557/book-library/blob/main/books/ai-agents/index.html) | [@atharva557](https://github.com/atharva557) |
+| **How Large Language Models Work**<br>From next-word prediction to chat assistants: tokens, embeddings, attention, training, sampling and the limits, with… | Artificial intelligence | For interest | 10 | [Read online](https://atharva557.github.io/book-library/books/how-llms-work/) · [HTML file](https://github.com/atharva557/book-library/blob/main/books/how-llms-work/index.html) | [@atharva557](https://github.com/atharva557) |
+| **Statistics You Actually Use**<br>Averages, probability and spotting misleading graphs: the parts of statistics that show up in the news, at the doctor's… | Statistics | For interest | 9 | [Read online](https://atharva557.github.io/book-library/books/stats-you-actually-use/) · [HTML file](https://github.com/atharva557/book-library/blob/main/books/stats-you-actually-use/index.html) | [@atharva557](https://github.com/atharva557) |
 <!-- BOOKS:END -->
 
 ## Add a book
