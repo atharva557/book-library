@@ -80,7 +80,8 @@ def check_book(entry, errors, warnings):
     extra = sorted(set(os.listdir(d)) - {'index.html', 'about.json', 'source'})
     if extra:
         errors.append(f'{folder}: only index.html, about.json and an optional source/ folder belong here, found: {", ".join(extra)}')
-    size = os.path.getsize(path)
+    with open(path, 'rb') as fh:  # count as stored in git (LF), so Windows and CI builds agree
+        size = len(fh.read().replace(b'\r\n', b'\n'))
     if size > MAX_MB * 1024 * 1024:
         errors.append(f'{folder}: index.html is {size / 1048576:.1f} MB; the limit is {MAX_MB} MB')
     text = open(path, encoding='utf-8', errors='replace').read()
