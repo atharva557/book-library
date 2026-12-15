@@ -1,21 +1,49 @@
 #!/usr/bin/env python3
-"""Build index.html, the library's catalog page, from books.json.
+"""Build the library's catalog from the folders in books/, and check books before they are merged.
 
-Usage:  python build_catalog.py
+Usage:
+  python build_catalog.py           rewrite index.html and the book table in README.md
+  python build_catalog.py --check   only check the books (runs on every pull request)
 
-books.json lists the books in the order they should appear:
-  [ {"folder": "how-llms-work", "added": "2026-12-15"} ]
-
-Each folder holds one book built with teach-me-everything, as index.html. Title, subtitle,
-purpose, look and the counts are read from the book itself, so a new book needs only its
-folder and one line in books.json.
+Each book is one folder in books/:
+  books/<folder>/index.html   the book, built with teach-me-everything
+  books/<folder>/about.json   {"author": "your-github-username", "added": "YYYY-MM-DD"}
+  books/<folder>/source/      optional: book.json, topics/ and widgets/, so others can improve it
+Title, subtitle, subject, purpose, look and the counts are read from the book itself.
+Newest books are listed first.
 """
-import html, json, os, re, sys
+import argparse, html, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+BOOKS = os.path.join(HERE, 'books')
+SITE = 'https://atharva557.github.io/book-library/'
+REPO = 'https://github.com/atharva557/book-library'
 SKILL_URL = 'https://github.com/atharva557/teach-me-everything'
 PURPOSE = {'exam': 'Exam prep', 'course': 'Course', 'interest': 'For interest', 'work': 'For work'}
 LOOKS = ('modern', 'notebook', 'library')
+MAX_MB = 10
+# A book may load only its fonts and the KaTeX math library from outside.
+ALLOWED_HOSTS = {'fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net'}
+SLUG = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*$')
+HANDLE = re.compile(r'^[A-Za-z0-9](-?[A-Za-z0-9]){0,38}$')
+DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
+DATA = re.compile(r'<script id="book-data" type="application/json">(.*?)</script>', re.S)
+EXTERNAL = re.compile(r'<(script|link|iframe|img|object|embed|audio|video|source|form)\b[^>]*?\b(src|href|data|action)\s*=\s*["\']?(https?:)?//([^/"\'\s>]+)', re.I)
+RISKY = [(re.compile(p), name) for p, name in (
+    (r'(?<![\w$.])fetch\s*\(|\b(?:window|self|globalThis)\.fetch\b', 'fetch() (network request)'),
+    (r'\bXMLHttpRequest\b', 'XMLHttpRequest (network request)'),
+    (r'\bWebSocket\b', 'WebSocket (network connection)'),
+    (r'\bsendBeacon\b', 'sendBeacon (network request)'),
+    (r'\bEventSource\b', 'EventSource (network connection)'),
+    (r'document\.cookie', 'document.cookie'),
+    (r'(?<![\w$.])eval\s*\(', 'eval()'),
+    (r'(?<![\w$.])import\s*\(', 'dynamic import()'),
+    (r'\blocation\.(?:href|assign|replace)\s*\(?\s*=?\s*["\']https?:', 'redirect to another site'),
+    (r'(?i)<iframe\b|createElement\(\s*["\']iframe', 'an <iframe>'),
+    (r'(?i)<form\b|createElement\(\s*["\']form', 'a <form>'),
+)]
+SCRIPT = re.compile(r'<script\b([^>]*)>(.*?)</script>', re.S | re.I)
+MARKUP_RISKY = [(re.compile(r'(?i)<iframe\b'), 'an <iframe>'), (re.compile(r'(?i)<form\b'), 'a <form>')]
 
 
 def esc(s):
@@ -23,26 +51,70 @@ def esc(s):
 
 
 def plain(s):
-    """Strip the book markup (**bold**, *italic*, `code`, [[links]], $math$) for card text."""
+    """Strip the book markup (**bold**, *italic*, `code`, [[links]], $math$) for catalog text."""
     s = re.sub(r'\[\[([^\]|]+)\|([^\]]+)\]\]', r'\2', str(s or ''))
     s = re.sub(r'\[\[([^\]]+)\]\]', r'\1', s)
-    return re.sub(r'[*_`$]', '', s)
+    return re.sub(r'[*_`$]', '', s).strip()
 
 
-def read_book(folder):
-    path = os.path.join(HERE, folder, 'index.html')
+def short(s, n=120):
+    s = plain(s)
+    return s if len(s) <= n else s[:n].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+
+
+def check_book(entry, errors, warnings):
+    """Validate one book folder. Returns the book's data, or None."""
+    folder, author, added = entry.get('folder'), entry.get('author'), entry.get('added')
+    if not SLUG.match(folder):
+        errors.append(f'books/{folder}/: the folder name must be lowercase words joined by hyphens, like "how-llms-work"'); return None
+    if 'about_error' in entry:
+        errors.append(f'{folder}: {entry["about_error"]}'); return None
+    if not isinstance(author, str) or not HANDLE.match(author):
+        errors.append(f'{folder}: "author" in about.json must be your GitHub username')
+    if not isinstance(added, str) or not DATE.match(added):
+        errors.append(f'{folder}: "added" in about.json must be a date like 2026-12-15')
+    d = os.path.join(BOOKS, folder)
+    path = os.path.join(d, 'index.html')
     if not os.path.isfile(path):
-        sys.exit(f'No book at {folder}/index.html')
-    m = re.search(r'<script id="book-data" type="application/json">(.*?)</script>',
-                  open(path, encoding='utf-8').read(), re.S)
+        errors.append(f'{folder}: no file at books/{folder}/index.html'); return None
+    extra = sorted(set(os.listdir(d)) - {'index.html', 'about.json', 'source'})
+    if extra:
+        errors.append(f'{folder}: only index.html, about.json and an optional source/ folder belong here, found: {", ".join(extra)}')
+    size = os.path.getsize(path)
+    if size > MAX_MB * 1024 * 1024:
+        errors.append(f'{folder}: index.html is {size / 1048576:.1f} MB; the limit is {MAX_MB} MB')
+    text = open(path, encoding='utf-8', errors='replace').read()
+    m = DATA.search(text)
     if not m:
-        sys.exit(f'{folder}/index.html is not a teach-me-everything book (no book-data)')
-    return json.loads(m.group(1)), os.path.getsize(path)
+        errors.append(f'{folder}: index.html is not a teach-me-everything book (no book-data block)'); return None
+    try:
+        book = json.loads(m.group(1))
+    except ValueError as e:
+        errors.append(f'{folder}: the book-data block is not valid JSON ({e})'); return None
+    meta = book.get('meta') or {}
+    if not meta.get('title'):
+        errors.append(f'{folder}: the book has no title (meta.title)')
+    if not book.get('topics'):
+        errors.append(f'{folder}: the book has no chapters')
+    if not book.get('sources'):
+        warnings.append(f'{folder}: the book cites no sources; readers cannot check it')
+    code = text[:m.start()] + text[m.end():]  # the page and its scripts, without the book's own text
+    for tag, _, _, host in EXTERNAL.findall(code):
+        if host.lower() not in ALLOWED_HOSTS:
+            errors.append(f'{folder}: a <{tag.lower()}> loads from {host}; books may load only fonts and KaTeX from outside')
+    # Code is checked only inside real <script> blocks, so a book that teaches fetch() or <iframe> in its text is fine.
+    js = '\n'.join(body for attrs, body in SCRIPT.findall(code) if 'application/json' not in attrs.lower())
+    markup = SCRIPT.sub('', code)
+    found = [name for rx, name in RISKY if rx.search(js)] + [name for rx, name in MARKUP_RISKY if rx.search(markup)]
+    for name in dict.fromkeys(found):
+        errors.append(f'{folder}: the page uses {name}. Books must work without contacting other sites; remove it, or explain in the pull request why it is needed')
+    return {'entry': entry, 'book': book, 'size': size}
 
 
-def card(entry):
-    folder = entry['folder']
-    book, size = read_book(folder)
+def card(item):
+    entry, book, size = item['entry'], item['book'], item['size']
+    folder, author = entry['folder'], entry.get('author', '')
+    href = f'books/{folder}/'
     meta, topics = book.get('meta') or {}, book.get('topics') or []
     look = meta.get('look') if meta.get('look') in LOOKS else 'modern'
     unit = meta.get('unitName') or 'Chapter'
@@ -59,23 +131,38 @@ def card(entry):
     file_name = re.sub(r'[^A-Za-z0-9]+', '-', title).strip('-') + '.html'
     return f'''
     <article class="book">
-      <a class="cover cover-{look}" href="{esc(folder)}/" aria-label="Open {esc(title)}">
+      <a class="cover cover-{look}" href="{esc(href)}" aria-label="Open {esc(title)}">
         <span class="c-kicker">{esc(plain(meta.get('subject')))}</span>
         <span class="c-title"><span><span class="hl">{esc(title)}</span></span></span>
         <span class="c-foot">{n} {esc(unit.lower())}s</span>
       </a>
       <div class="info">
         <div class="tags">{f'<span class="tag">{esc(purpose)}</span>' if purpose else ''}<span class="tag">{esc(look.title())} look</span></div>
-        <h2><a href="{esc(folder)}/">{esc(title)}</a></h2>
+        <h2><a href="{esc(href)}">{esc(title)}</a></h2>
         <p class="sub">{esc(plain(meta.get('subtitle')))}</p>
         <p class="stats">{esc(' · '.join(stats))}</p>
         <p class="stats soft">{esc(' · '.join(extra))}</p>
+        <p class="by">Added by <a href="https://github.com/{esc(author)}">@{esc(author)}</a></p>
         <div class="actions">
-          <a class="btn pri" href="{esc(folder)}/">Read online</a>
-          <a class="btn" href="{esc(folder)}/index.html" download="{esc(file_name)}">Download ({size / 1024:.0f} KB)</a>
+          <a class="btn pri" href="{esc(href)}">Read online</a>
+          <a class="btn" href="{esc(href)}index.html" download="{esc(file_name)}">Download ({size / 1024:.0f} KB)</a>
         </div>
       </div>
     </article>'''
+
+
+
+
+def readme_table(items):
+    rows = ['| Book | Subject | Purpose | Chapters | Read | Added by |', '|---|---|---|:---:|---|---|']
+    for it in items:
+        e, meta = it['entry'], it['book'].get('meta') or {}
+        f = e['folder']
+        cell = lambda s: str(s).replace('|', '\\|')
+        rows.append('| **{}**<br>{} | {} | {} | {} | [Read online]({}books/{}/) · [HTML file]({}/blob/main/books/{}/index.html) | [@{}](https://github.com/{}) |'.format(
+            cell(plain(meta.get('title') or f)), cell(short(meta.get('subtitle'))), cell(plain(meta.get('subject'))),
+            PURPOSE.get(meta.get('purpose'), ''), len(it['book'].get('topics') or []), SITE, f, REPO, f, e.get('author'), e.get('author')))
+    return '\n'.join(rows)
 
 
 PAGE = '''<!DOCTYPE html>
@@ -109,6 +196,8 @@ header p{margin:0;color:var(--soft);max-width:640px}
 .sub{margin:0 0 12px;color:var(--soft)}
 .stats{margin:0;font-size:.92rem}
 .stats.soft{color:var(--soft)}
+.by{margin:8px 0 0;font-size:.85rem;color:var(--soft)}
+header .actions{margin-top:20px}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{font-size:.75rem;font-weight:600;background:var(--tag);padding:3px 10px;border-radius:99px;color:var(--soft)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
@@ -153,14 +242,18 @@ footer p{margin:4px 0}
 <div class="wrap">
 <header>
   <h1>Study library</h1>
-  <p>Interactive study books with explanations at three levels, worked examples, quizzes and flashcards. Read one here, or download it: each book is a single HTML file you can keep or send to a friend.</p>
+  <p>Free, interactive study books with explanations at three levels, worked examples, quizzes and flashcards. Read one here, or download it: each book is a single HTML file you can keep or send to a friend. Anyone can add a book.</p>
+  <div class="actions">
+    <a class="btn" href="__REPO__/blob/main/CONTRIBUTING.md">Add a book</a>
+    <a class="btn" href="__REPO__/issues/new?template=book-request.yml">Request a book</a>
+  </div>
 </header>
 <p class="count">__COUNT__</p>
 <main class="shelf">__CARDS__
 </main>
 <footer>
-  <p>Made with <a href="__SKILL__">teach-me-everything</a>, a Claude skill that writes these books.</p>
-  <p>The books are written with AI from the sources each one cites. They can contain mistakes, so check anything important against those sources.</p>
+  <p>Books are made with <a href="__SKILL__">teach-me-everything</a>, a Claude skill, and added by the people named on each one. <a href="__REPO__">Source on GitHub</a>.</p>
+  <p>The books are written with AI from the sources each one cites. They can contain mistakes, so check anything important against those sources, and <a href="__REPO__/issues/new?template=mistake.yml">report a mistake</a> if you find one.</p>
 </footer>
 </div>
 </body>
@@ -169,13 +262,48 @@ footer p{margin:4px 0}
 
 
 def main():
-    entries = json.load(open(os.path.join(HERE, 'books.json'), encoding='utf-8'))
-    cards = ''.join(card(e) for e in entries)
-    n = len(entries)
-    out = (PAGE.replace('__CARDS__', cards).replace('__SKILL__', SKILL_URL)
-               .replace('__COUNT__', f'{n} book' + ('' if n == 1 else 's')))
-    open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8', newline='\n').write(out)
-    print(f'Wrote index.html with {n} book(s).')
+    ap = argparse.ArgumentParser(description='Build or check the library catalog.')
+    ap.add_argument('--check', action='store_true', help='only check the books; write nothing')
+    a = ap.parse_args()
+    errors, warnings = [], []
+    entries = []
+    for d in sorted(os.listdir(BOOKS)) if os.path.isdir(BOOKS) else []:
+        if not os.path.isdir(os.path.join(BOOKS, d)):
+            errors.append(f'books/{d}: only folders belong in books/, one per book'); continue
+        entry = {'folder': d}
+        ap_ = os.path.join(BOOKS, d, 'about.json')
+        try:
+            about = json.load(open(ap_, encoding='utf-8'))
+            if not isinstance(about, dict):
+                raise ValueError('it must be an object like {"author": "...", "added": "..."}')
+            entry.update({k: about.get(k) for k in ('author', 'added')})
+        except FileNotFoundError:
+            entry['about_error'] = 'no about.json; add one with {"author": "your-github-username", "added": "YYYY-MM-DD"}'
+        except ValueError as e:
+            entry['about_error'] = f'about.json is not valid: {e}'
+        entries.append(entry)
+    items = [it for it in (check_book(e, errors, warnings) for e in entries) if it]
+    items.sort(key=lambda it: (str(it['entry'].get('added') or ''), plain((it['book'].get('meta') or {}).get('title'))), reverse=True)
+    for w in warnings:
+        print('WARN ', w)
+    for e in errors:
+        print('ERROR', e)
+    if errors:
+        sys.exit(f'{len(errors)} problem(s). See CONTRIBUTING.md.')
+    if a.check:
+        print(f'All {len(items)} book(s) look good.'); return
+    n = len(items)
+    page = (PAGE.replace('__CARDS__', ''.join(card(it) for it in items)).replace('__SKILL__', SKILL_URL)
+                .replace('__REPO__', REPO).replace('__COUNT__', f'{n} book' + ('' if n == 1 else 's')))
+    open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8', newline='\n').write(page)
+    rp = os.path.join(HERE, 'README.md')
+    readme = open(rp, encoding='utf-8').read()
+    start, end = '<!-- BOOKS:START -->', '<!-- BOOKS:END -->'
+    if start not in readme or end not in readme:
+        sys.exit('README.md is missing the <!-- BOOKS:START --> and <!-- BOOKS:END --> markers')
+    readme = readme[:readme.index(start) + len(start)] + '\n' + readme_table(items) + '\n' + readme[readme.index(end):]
+    open(rp, 'w', encoding='utf-8', newline='\n').write(readme)
+    print(f'Wrote index.html and the README table with {n} book(s).')
 
 
 if __name__ == '__main__':

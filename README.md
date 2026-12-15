@@ -1,20 +1,31 @@
 # Study library
 
-Interactive study books, each one a single HTML file that works on a phone or a PC.
+Free, interactive study books that anyone can read, download and add to.
 
 **Browse the library: https://atharva557.github.io/book-library/**
 
-| Book | Read | For |
-|---|---|---|
-| How Large Language Models Work | [Read online](https://atharva557.github.io/book-library/how-llms-work/) | Interest |
+Every book is a single HTML file that works on a phone or a PC. Each has explanations at three levels (Simple, Detailed, ELI5), worked examples, interactives, quizzes and flashcards, and saves your progress in your own browser. To keep a book or send it to someone, download its HTML file and open it in any browser.
 
-Every book has explanations at three levels (Simple, Detailed, ELI5), worked examples, interactives, quizzes and flashcards. Progress is saved in your own browser. To keep a book or send it to someone, use **Download** on the library page: you get one `.html` file that opens in any browser.
+## Books
 
-The books are made with [teach-me-everything](https://github.com/atharva557/teach-me-everything), a Claude skill. They are written with AI from the sources each book cites, so they can contain mistakes. Check anything important against those sources.
+<!-- BOOKS:START -->
+| Book | Subject | Purpose | Chapters | Read | Added by |
+|---|---|---|:---:|---|---|
+| **How Large Language Models Work**<br>From next-word prediction to chat assistants: tokens, embeddings, attention, training, sampling and the limits, with… | Artificial intelligence | For interest | 10 | [Read online](https://atharva557.github.io/book-library/books/how-llms-work/) · [HTML file](https://github.com/atharva557/book-library/blob/main/books/how-llms-work/index.html) | [@atharva557](https://github.com/atharva557) |
+<!-- BOOKS:END -->
 
-## Adding a book
+## Add a book
 
-1. Copy the book's folder in, with its built `index.html`: `my-book/index.html`.
-2. Add a line to `books.json`: `{"folder": "my-book", "added": "YYYY-MM-DD"}`.
-3. Run `python build_catalog.py`. It reads the title, purpose, look and counts from the book itself and rewrites `index.html`.
-4. Add the book to the table above, then commit and push. GitHub Pages updates in a minute or two.
+Made a book you think others would learn from? Add it to the library with a pull request. You need a GitHub account, but no coding.
+
+1. Make the book with [teach-me-everything](https://github.com/atharva557/teach-me-everything), a Claude skill.
+2. Put it in a folder with a small `about.json` (your GitHub username and the date).
+3. Upload the folder into `books/` on GitHub and propose the change. A check runs automatically, and once the book is merged it appears on the site within a few minutes.
+
+Step-by-step instructions and the rules are in **[CONTRIBUTING.md](CONTRIBUTING.md)**.
+
+No time to make one? **[Request a book](https://github.com/atharva557/book-library/issues/new?template=book-request.yml)** on a topic you'd like to learn.
+
+## Found a mistake?
+
+The books are written with AI from the sources each one cites, so they can contain mistakes. If you find one, [report it](https://github.com/atharva557/book-library/issues/new?template=mistake.yml) with the book, the chapter and what's wrong.

@@ -1,0 +1,25 @@
+name: Report a mistake
+description: Something in a book is wrong or unclear
+title: "Mistake in "
+labels: ["mistake"]
+body:
+  - type: input
+    id: book
+    attributes:
+      label: Book
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Chapter and section
+      placeholder: e.g. Chapter 4, 4.2 Scaled dot-product attention
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong, and what should it say?
+      description: A source for the correction helps a lot.
+    validations:
+      required: true

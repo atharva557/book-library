@@ -1,0 +1,28 @@
+name: Request a book
+description: Suggest a topic you would like a study book on
+title: "Book request: "
+labels: ["book request"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      placeholder: e.g. Operating system scheduling
+    validations:
+      required: true
+  - type: dropdown
+    id: purpose
+    attributes:
+      label: What is it for?
+      options:
+        - An exam
+        - A course I'm taking
+        - Learning for interest
+        - Work or job interviews
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything else?
+      description: Level (school, university, beginner), syllabus links, chapters you'd want.

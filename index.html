@@ -29,6 +29,8 @@ header p{margin:0;color:var(--soft);max-width:640px}
 .sub{margin:0 0 12px;color:var(--soft)}
 .stats{margin:0;font-size:.92rem}
 .stats.soft{color:var(--soft)}
+.by{margin:8px 0 0;font-size:.85rem;color:var(--soft)}
+header .actions{margin-top:20px}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{font-size:.75rem;font-weight:600;background:var(--tag);padding:3px 10px;border-radius:99px;color:var(--soft)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
@@ -73,32 +75,37 @@ footer p{margin:4px 0}
 <div class="wrap">
 <header>
   <h1>Study library</h1>
-  <p>Interactive study books with explanations at three levels, worked examples, quizzes and flashcards. Read one here, or download it: each book is a single HTML file you can keep or send to a friend.</p>
+  <p>Free, interactive study books with explanations at three levels, worked examples, quizzes and flashcards. Read one here, or download it: each book is a single HTML file you can keep or send to a friend. Anyone can add a book.</p>
+  <div class="actions">
+    <a class="btn" href="https://github.com/atharva557/book-library/blob/main/CONTRIBUTING.md">Add a book</a>
+    <a class="btn" href="https://github.com/atharva557/book-library/issues/new?template=book-request.yml">Request a book</a>
+  </div>
 </header>
 <p class="count">1 book</p>
 <main class="shelf">
     <article class="book">
-      <a class="cover cover-notebook" href="how-llms-work/" aria-label="Open How Large Language Models Work">
+      <a class="cover cover-notebook" href="books/how-llms-work/" aria-label="Open How Large Language Models Work">
         <span class="c-kicker">Artificial intelligence</span>
         <span class="c-title"><span><span class="hl">How Large Language Models Work</span></span></span>
         <span class="c-foot">10 chapters</span>
       </a>
       <div class="info">
         <div class="tags"><span class="tag">For interest</span><span class="tag">Notebook look</span></div>
-        <h2><a href="how-llms-work/">How Large Language Models Work</a></h2>
+        <h2><a href="books/how-llms-work/">How Large Language Models Work</a></h2>
         <p class="sub">From next-word prediction to chat assistants: tokens, embeddings, attention, training, sampling and the limits, with things to play with on every page.</p>
         <p class="stats">10 chapters · about 4 h</p>
         <p class="stats soft">30 worked examples · 66 questions · 50 flashcards</p>
+        <p class="by">Added by <a href="https://github.com/atharva557">@atharva557</a></p>
         <div class="actions">
-          <a class="btn pri" href="how-llms-work/">Read online</a>
-          <a class="btn" href="how-llms-work/index.html" download="How-Large-Language-Models-Work.html">Download (355 KB)</a>
+          <a class="btn pri" href="books/how-llms-work/">Read online</a>
+          <a class="btn" href="books/how-llms-work/index.html" download="How-Large-Language-Models-Work.html">Download (355 KB)</a>
         </div>
       </div>
     </article>
 </main>
 <footer>
-  <p>Made with <a href="https://github.com/atharva557/teach-me-everything">teach-me-everything</a>, a Claude skill that writes these books.</p>
-  <p>The books are written with AI from the sources each one cites. They can contain mistakes, so check anything important against those sources.</p>
+  <p>Books are made with <a href="https://github.com/atharva557/teach-me-everything">teach-me-everything</a>, a Claude skill, and added by the people named on each one. <a href="https://github.com/atharva557/book-library">Source on GitHub</a>.</p>
+  <p>The books are written with AI from the sources each one cites. They can contain mistakes, so check anything important against those sources, and <a href="https://github.com/atharva557/book-library/issues/new?template=mistake.yml">report a mistake</a> if you find one.</p>
 </footer>
 </div>
 </body>
