@@ -16,14 +16,31 @@ operating-system-scheduling/
   about.json     who added it, and when
 ```
 
-`about.json` contains just this, with your own GitHub username and today's date:
+`about.json` contains just this, with your own GitHub username, today's date and the book's category:
 
 ```json
 {
   "author": "your-github-username",
-  "added": "2026-12-15"
+  "added": "2026-12-15",
+  "category": "Computer science"
 }
 ```
+
+The library is a directory grouped by subject, so pick the one category that fits best, written exactly as here:
+
+| Category | For example |
+|---|---|
+| `AI and machine learning` | LLMs, agents, neural networks, AI security |
+| `Computer science` | programming, DBMS, operating systems, networks, Git |
+| `Data and statistics` | statistics, data analysis, SQL for analysts |
+| `Mathematics` | algebra, calculus, discrete maths |
+| `Science and engineering` | physics, chemistry, biology, electronics, space |
+| `Business, finance and economics` | personal finance, markets, accounting, economics |
+| `History, society and culture` | history, civics, the Constitution, philosophy |
+| `Languages and writing` | learning a language or a script, grammar, writing |
+| `Other` | anything that doesn't fit above |
+
+If none fits well, use `Other` and suggest a new category in your pull request.
 
 You don't need to write a title or description: the library reads those from the book itself.
 
@@ -43,7 +60,7 @@ GitHub makes a copy of the library under your account and opens a pull request f
 A check runs on your pull request within a minute. If it shows a red ✗, click **Details** to see what to fix; the messages say what's wrong in plain words. The usual ones:
 
 - The folder name has capitals or spaces.
-- `about.json` is missing, or the date isn't written like `2026-12-15`.
+- `about.json` is missing, the date isn't written like `2026-12-15`, or the category isn't one from the table.
 - The file isn't named exactly `index.html`.
 
 When everything passes and the book has been read through, it gets merged and appears on the [library page](https://atharva557.github.io/book-library/) within a few minutes. The catalog page and the table in the README update themselves.

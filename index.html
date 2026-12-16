@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Study library</title>
-<meta name="description" content="Interactive study books, each one HTML file for phone and PC.">
+<meta name="description" content="A free directory of interactive study books, grouped by subject. Each book is one HTML file for phone and PC.">
 <meta property="og:title" content="Study library">
-<meta property="og:description" content="Interactive study books with examples, quizzes and flashcards. Read online or download one file.">
+<meta property="og:description" content="Free interactive study books with examples, quizzes and flashcards, grouped by subject. Read online or download one file.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,59 +15,66 @@
 :root{--bg:#f5f6f8;--card:#fff;--ink:#16202a;--soft:#4f5d6b;--line:#dde2e8;--accent:#0f6e72;--tag:#eef1f4}
 @media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--ink:#e6edf3;--soft:#9aa7b4;--line:#2b333d;--accent:#4fc1c4;--tag:#212a34}}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:56px 24px 40px}
+.wrap{max-width:1000px;margin:0 auto;padding:56px 24px 40px}
 header h1{font:800 clamp(2rem,5vw,2.8rem)/1.1 "Plus Jakarta Sans",Inter,sans-serif;margin:0 0 12px;letter-spacing:-.02em}
 header p{margin:0;color:var(--soft);max-width:640px}
-.count{margin:36px 0 16px;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.shelf{display:grid;gap:20px}
-.book{display:grid;grid-template-columns:200px 1fr;gap:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
-.info h2{margin:6px 0 6px;font-size:1.45rem;line-height:1.25}
-.info h2 a{text-decoration:none}
-.info h2 a:hover{text-decoration:underline}
-.sub{margin:0 0 12px;color:var(--soft)}
-.stats{margin:0;font-size:.92rem}
-.stats.soft{color:var(--soft)}
-.by{margin:8px 0 0;font-size:.85rem;color:var(--soft)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
 header .actions{margin-top:20px}
-.tags{display:flex;gap:6px;flex-wrap:wrap}
-.tag{font-size:.75rem;font-weight:600;background:var(--tag);padding:3px 10px;border-radius:99px;color:var(--soft)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.btn{display:inline-block;padding:9px 16px;border-radius:9px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:.92rem}
+.btn{display:inline-block;padding:8px 15px;border-radius:9px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:600;font-size:.9rem}
 .btn:hover{border-color:var(--accent)}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
 @media (prefers-color-scheme:dark){.btn.pri{color:#06191a}}
-.btn:focus-visible,.cover:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
-/* covers: each book's cover is drawn in the book's own look */
-.cover{position:relative;display:flex;flex-direction:column;aspect-ratio:3/4;border-radius:6px 10px 10px 6px;overflow:hidden;text-decoration:none;
-  box-shadow:inset 6px 0 0 rgba(0,0,0,.12),0 8px 22px rgba(0,0,0,.14);transition:transform .15s}
-.cover:hover{transform:translateY(-3px)}
-.c-kicker{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.c-title{flex:1;display:flex;align-items:center}
-.c-foot{font-size:.68rem;opacity:.8}
-.cover-modern{background:#fff;color:#16202a;padding:30px 18px 16px;border-top:10px solid #0f6e72}
-.cover-modern .c-kicker{color:#0f6e72}
-.cover-modern .c-title{font:800 1.35rem/1.15 "Plus Jakarta Sans",Inter,sans-serif}
-.cover-notebook{color:#1d2a3a;padding:22px 16px 14px 30px;
-  background:linear-gradient(90deg,transparent 21px,#f0a8a8 21px,#f0a8a8 23px,transparent 23px),
-    linear-gradient(#dfe9f6 1px,transparent 1px) 0 0/14px 14px,linear-gradient(90deg,#dfe9f6 1px,#fff 1px) 0 0/14px 14px}
-.cover-notebook .c-kicker{color:#c2410c}
-.cover-notebook .c-title{font:1.6rem/1.15 "Patrick Hand",cursive}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:16px 0 12px;margin-top:28px;border-bottom:1px solid var(--line)}
+.search{width:100%;font:inherit;font-size:1rem;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:.82rem;font-weight:600;text-decoration:none;background:var(--tag);color:var(--soft);padding:4px 11px;border-radius:99px;white-space:nowrap}
+.chip span{opacity:.7;margin-left:2px}
+.chip:hover{color:var(--ink)}
+.count{margin:14px 0 0;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+
+.cat{margin-top:34px;scroll-margin-top:150px}
+.cat h2{font:700 1.15rem/1.3 "Plus Jakarta Sans",Inter,sans-serif;margin:0 0 12px;display:flex;align-items:baseline;gap:8px}
+.cat h2 .n{font:600 .8rem Inter,sans-serif;color:var(--soft)}
+.book{display:grid;grid-template-columns:86px 1fr;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.info h3{margin:0 0 2px;font-size:1.08rem;line-height:1.3}
+.info h3 a{text-decoration:none}
+.info h3 a:hover{text-decoration:underline}
+.sub{margin:0 0 6px;color:var(--soft);font-size:.93rem}
+.meta{margin:0 0 10px;font-size:.84rem;color:var(--soft)}
+.none{color:var(--soft);margin-top:30px}
+
+/* small covers, each drawn in the book's own look */
+.cover{position:relative;display:flex;aspect-ratio:3/4;border-radius:4px 7px 7px 4px;overflow:hidden;text-decoration:none;
+  box-shadow:inset 4px 0 0 rgba(0,0,0,.12),0 4px 12px rgba(0,0,0,.14)}
+.c-title{display:flex;align-items:center;width:100%;min-height:0}
+.c-title>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;overflow-wrap:anywhere}
+.cover-modern{background:#fff;color:#16202a;padding:12px 8px 8px;border-top:6px solid #0f6e72}
+.cover-modern .c-title{font:800 .72rem/1.15 "Plus Jakarta Sans",Inter,sans-serif}
+.cover-notebook{color:#1d2a3a;padding:8px 6px 8px 15px;
+  background:linear-gradient(90deg,transparent 10px,#f0a8a8 10px,#f0a8a8 11px,transparent 11px),
+    linear-gradient(#dfe9f6 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,#dfe9f6 1px,#fff 1px) 0 0/8px 8px}
+.cover-notebook .c-title{font:.86rem/1.12 "Patrick Hand",cursive}
 .cover-notebook .c-title .hl{background:linear-gradient(transparent 55%,#ffe066 55%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.cover-library{background:radial-gradient(circle at 50% 30%,#1c2f57,#0b1630);color:#f3e6c4;padding:22px 18px 16px;text-align:center}
-.cover-library::before{content:"";position:absolute;inset:9px;border:1px solid rgba(212,175,95,.55);border-radius:4px;pointer-events:none}
-.cover-library .c-kicker{color:#d4af5f}
-.cover-library .c-title{justify-content:center;font:600 1.55rem/1.15 "Cormorant Garamond",Georgia,serif}
-.cover-library .c-foot{color:#d4af5f}
+.cover-library{background:radial-gradient(circle at 50% 30%,#1c2f57,#0b1630);color:#f3e6c4;padding:8px 7px;text-align:center}
+.cover-library::before{content:"";position:absolute;inset:4px;border:1px solid rgba(212,175,95,.55);border-radius:3px}
+.cover-library .c-title{justify-content:center;font:600 .86rem/1.12 "Cormorant Garamond",Georgia,serif}
 
 footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--soft);font-size:.88rem}
 footer p{margin:4px 0}
-@media (max-width:640px){
+@media (max-width:600px){
   .wrap{padding:36px 16px 32px}
-  .book{grid-template-columns:1fr;padding:18px}
-  .cover{width:58%;max-width:220px;margin:0 auto}
+  .book{grid-template-columns:64px 1fr;gap:14px;padding:14px}
+  .btn .kb{display:none}
+  .tools{position:static}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .cover .c-title>span{-webkit-line-clamp:4}
+  .cover-modern .c-title{font-size:.58rem}
+  .cover-notebook .c-title,.cover-library .c-title{font-size:.7rem}
 }
 </style>
 </head>
@@ -75,76 +82,91 @@ footer p{margin:4px 0}
 <div class="wrap">
 <header>
   <h1>Study library</h1>
-  <p>Free, interactive study books with explanations at three levels, worked examples, quizzes and flashcards. Read one here, or download it: each book is a single HTML file you can keep or send to a friend. Anyone can add a book.</p>
+  <p>A free directory of interactive study books, grouped by subject. Each book has explanations at three levels, worked examples, quizzes and flashcards, and is a single HTML file you can read here, keep or send to a friend. Anyone can add a book.</p>
   <div class="actions">
     <a class="btn" href="https://github.com/atharva557/book-library/blob/main/CONTRIBUTING.md">Add a book</a>
     <a class="btn" href="https://github.com/atharva557/book-library/issues/new?template=book-request.yml">Request a book</a>
   </div>
 </header>
-<p class="count">3 books</p>
-<main class="shelf">
-    <article class="book">
-      <a class="cover cover-modern" href="books/ai-agents/" aria-label="Open AI Agents from Zero">
-        <span class="c-kicker">AI agents and LLM applications</span>
-        <span class="c-title"><span><span class="hl">AI Agents from Zero</span></span></span>
-        <span class="c-foot">10 chapters</span>
-      </a>
-      <div class="info">
-        <div class="tags"><span class="tag">For work</span><span class="tag">Modern look</span></div>
-        <h2><a href="books/ai-agents/">AI Agents from Zero</a></h2>
-        <p class="sub">What an agent really is, how the loop works, and how to build one that does not fall over. No background needed.</p>
-        <p class="stats">10 chapters · about 3 h</p>
-        <p class="stats soft">30 worked examples · 61 questions · 57 flashcards</p>
-        <p class="by">Added by <a href="https://github.com/atharva557">@atharva557</a></p>
-        <div class="actions">
-          <a class="btn pri" href="books/ai-agents/">Read online</a>
-          <a class="btn" href="books/ai-agents/index.html" download="AI-Agents-from-Zero.html">Download (327 KB)</a>
+<div class="tools">
+  <input class="search" id="q" type="search" placeholder="Search by title, subject or author" aria-label="Search books" autocomplete="off">
+  <nav class="chips" aria-label="Categories"><a class="chip" href="#cat-ai-and-machine-learning">AI and machine learning <span>2</span></a><a class="chip" href="#cat-data-and-statistics">Data and statistics <span>1</span></a></nav>
+  <p class="count" id="count" aria-live="polite">3 books in 2 categories</p>
+</div>
+<main>
+    <section class="cat" id="cat-ai-and-machine-learning">
+      <h2>AI and machine learning <span class="n">2</span></h2>
+      <article class="book" data-q="ai agents from zero what an agent really is, how the loop works, and how to build one that does not fall over. no background needed. ai agents and llm applications ai and machine learning for work atharva557 ai agents what is an ai agent? from a chatbot that answers, to a system that acts: the one idea that separates an agent from everything else. the brain: what a language model gives you (and what it doesn&#x27;t) tokens, context windows and why a model has no memory of its own: the facts every agent builder must know. hands: tools and function calling how a model that only writes text gets to search, calculate and change things: the tool-use handshake. the loop: think, act, observe the few lines of code at the heart of every agent, how it knows when to stop, and what a long run really costs. workflows or agents? five patterns to know most useful ai systems are not free-roaming agents. learn the five workflow patterns and how to choose. memory: managing the context window an agent&#x27;s quality depends on what is on its desk. learn context engineering: compaction, notes, and fetching just in time. plugging in the world: the model context protocol mcp is a common plug for connecting agents to tools and data. learn the roles, the three building blocks and what to watch out for. teams of agents when one agent is not enough: sub-agents, clean windows, and why more agents is often not better. when agents go wrong: reliability and safety errors compound, tool output can lie, and some actions cannot be undone. how to build agents you can trust with real work. build your first agent put it all together: a step-by-step path from one prompt to a small, safe, tested agent, and where to go next.">
+        <a class="cover cover-modern" href="books/ai-agents/" tabindex="-1" aria-hidden="true">
+          <span class="c-title"><span><span class="hl">AI Agents from Zero</span></span></span>
+        </a>
+        <div class="info">
+          <h3><a href="books/ai-agents/">AI Agents from Zero</a></h3>
+          <p class="sub">What an agent really is, how the loop works, and how to build one that does not fall over. No background needed.</p>
+          <p class="meta">For work · 10 chapters · about 3 h · 30 examples · 61 questions · by <a href="https://github.com/atharva557">@atharva557</a></p>
+          <div class="actions">
+            <a class="btn pri" href="books/ai-agents/">Read</a>
+            <a class="btn" href="books/ai-agents/index.html" download="AI-Agents-from-Zero.html">Download <span class="kb">(327 KB)</span></a>
+          </div>
         </div>
-      </div>
-    </article>
-    <article class="book">
-      <a class="cover cover-notebook" href="books/how-llms-work/" aria-label="Open How Large Language Models Work">
-        <span class="c-kicker">Artificial intelligence</span>
-        <span class="c-title"><span><span class="hl">How Large Language Models Work</span></span></span>
-        <span class="c-foot">10 chapters</span>
-      </a>
-      <div class="info">
-        <div class="tags"><span class="tag">For interest</span><span class="tag">Notebook look</span></div>
-        <h2><a href="books/how-llms-work/">How Large Language Models Work</a></h2>
-        <p class="sub">From next-word prediction to chat assistants: tokens, embeddings, attention, training, sampling and the limits, with things to play with on every page.</p>
-        <p class="stats">10 chapters · about 4 h</p>
-        <p class="stats soft">30 worked examples · 66 questions · 50 flashcards</p>
-        <p class="by">Added by <a href="https://github.com/atharva557">@atharva557</a></p>
-        <div class="actions">
-          <a class="btn pri" href="books/how-llms-work/">Read online</a>
-          <a class="btn" href="books/how-llms-work/index.html" download="How-Large-Language-Models-Work.html">Download (353 KB)</a>
+      </article>
+      <article class="book" data-q="how large language models work from next-word prediction to chat assistants: tokens, embeddings, attention, training, sampling and the limits, with things to play with on every page. artificial intelligence ai and machine learning for interest atharva557 how llms work predicting the next token the one job every llm does: look at the text so far and give a probability for what comes next. everything else is built on repeating that. tokens: cutting text into pieces models read numbers, not letters. tokenizers such as byte pair encoding cut text into common pieces and give each piece an id. embeddings: meaning as a direction each token id is swapped for a long list of numbers, a vector. training arranges these vectors so that similar meanings point in similar directions. self-attention: tokens talking to each other attention lets every token gather information from the other tokens, weighted by how relevant they are. it is the idea that made transformers work. the transformer block and the residual stream a transformer is the same block stacked many times: attention moves information between tokens, an mlp processes each token, and a residual stream carries everything upward. pretraining: learning from next-token mistakes a model learns by guessing the next token across trillions of examples and nudging its parameters after every mistake. scaling laws tell us how loss falls as models, data and compute grow. decoding: from scores to words the model gives a probability for every token; a decoding strategy picks one. temperature, top-k and top-p decide whether the text is safe and repetitive or varied and surprising. from text predictor to helpful assistant a pretrained model only continues text. fine-tuning on examples and on human preferences (rlhf, dpo) turns it into an assistant that follows instructions. context windows and prompting everything a model knows about your task has to fit in its context window. what you put there, and where, decides how well it does: examples, step-by-step reasoning, retrieved documents. hallucinations and other limits models can produce fluent, confident text that is false. knowing why, from the training objective to tokens and knowledge cutoffs, tells you how to use them safely.">
+        <a class="cover cover-notebook" href="books/how-llms-work/" tabindex="-1" aria-hidden="true">
+          <span class="c-title"><span><span class="hl">How Large Language Models Work</span></span></span>
+        </a>
+        <div class="info">
+          <h3><a href="books/how-llms-work/">How Large Language Models Work</a></h3>
+          <p class="sub">From next-word prediction to chat assistants: tokens, embeddings, attention, training, sampling and the limits, with things to play with on every page.</p>
+          <p class="meta">For interest · 10 chapters · about 4 h · 30 examples · 66 questions · by <a href="https://github.com/atharva557">@atharva557</a></p>
+          <div class="actions">
+            <a class="btn pri" href="books/how-llms-work/">Read</a>
+            <a class="btn" href="books/how-llms-work/index.html" download="How-Large-Language-Models-Work.html">Download <span class="kb">(353 KB)</span></a>
+          </div>
         </div>
-      </div>
-    </article>
-    <article class="book">
-      <a class="cover cover-modern" href="books/stats-you-actually-use/" aria-label="Open Statistics You Actually Use">
-        <span class="c-kicker">Statistics</span>
-        <span class="c-title"><span><span class="hl">Statistics You Actually Use</span></span></span>
-        <span class="c-foot">9 chapters</span>
-      </a>
-      <div class="info">
-        <div class="tags"><span class="tag">For interest</span><span class="tag">Modern look</span></div>
-        <h2><a href="books/stats-you-actually-use/">Statistics You Actually Use</a></h2>
-        <p class="sub">Averages, probability and spotting misleading graphs: the parts of statistics that show up in the news, at the doctor&#x27;s and in your pocket.</p>
-        <p class="stats">9 chapters · about 4 h</p>
-        <p class="stats soft">36 worked examples · 63 questions · 58 flashcards</p>
-        <p class="by">Added by <a href="https://github.com/atharva557">@atharva557</a></p>
-        <div class="actions">
-          <a class="btn pri" href="books/stats-you-actually-use/">Read online</a>
-          <a class="btn" href="books/stats-you-actually-use/index.html" download="Statistics-You-Actually-Use.html">Download (357 KB)</a>
+      </article>
+    </section>
+    <section class="cat" id="cat-data-and-statistics">
+      <h2>Data and statistics <span class="n">1</span></h2>
+      <article class="book" data-q="statistics you actually use averages, probability and spotting misleading graphs: the parts of statistics that show up in the news, at the doctor&#x27;s and in your pocket. statistics data and statistics for interest atharva557 stats you actually use where numbers come from before you trust a number, ask who was counted and how they were picked. averages: mean, median and mode &quot;the average is...&quot; can mean three different things, and the choice can change the story. spread, the bell curve and why you must plot the average tells you where the middle is; spread tells you how much to trust it. probability: putting a number on chance four simple rules that handle most everyday chance questions, and a surprise about birthdays. when a positive test is probably wrong conditional probability, base rates and the door puzzle that fooled thousands. luck, streaks and the long-run average why the roulette wheel has no memory, what &quot;expected value&quot; really says, and why streaks are normal. polls and the margin of error how 1,000 people can speak for a whole country, and what &quot;plus or minus 3 points&quot; does and does not promise. spotting misleading graphs truncated axes, cherry-picked windows, inflated icons and double axes: how honest numbers get dishonest pictures. correlation, paradoxes and your statistics detector why two things moving together is not proof one causes the other, how a trend can flip, and a checklist for every number you meet.">
+        <a class="cover cover-modern" href="books/stats-you-actually-use/" tabindex="-1" aria-hidden="true">
+          <span class="c-title"><span><span class="hl">Statistics You Actually Use</span></span></span>
+        </a>
+        <div class="info">
+          <h3><a href="books/stats-you-actually-use/">Statistics You Actually Use</a></h3>
+          <p class="sub">Averages, probability and spotting misleading graphs: the parts of statistics that show up in the news, at the doctor&#x27;s and in your pocket.</p>
+          <p class="meta">For interest · 9 chapters · about 4 h · 36 examples · 63 questions · by <a href="https://github.com/atharva557">@atharva557</a></p>
+          <div class="actions">
+            <a class="btn pri" href="books/stats-you-actually-use/">Read</a>
+            <a class="btn" href="books/stats-you-actually-use/index.html" download="Statistics-You-Actually-Use.html">Download <span class="kb">(357 KB)</span></a>
+          </div>
         </div>
-      </div>
-    </article>
+      </article>
+    </section>
+  <p class="none" id="none" hidden>No books match your search. <a href="https://github.com/atharva557/book-library/issues/new?template=book-request.yml">Request one</a>.</p>
 </main>
 <footer>
   <p>Books are made with <a href="https://github.com/atharva557/teach-me-everything">teach-me-everything</a>, a Claude skill, and added by the people named on each one. <a href="https://github.com/atharva557/book-library">Source on GitHub</a>.</p>
   <p>The books are written with AI from the sources each one cites. They can contain mistakes, so check anything important against those sources, and <a href="https://github.com/atharva557/book-library/issues/new?template=mistake.yml">report a mistake</a> if you find one.</p>
 </footer>
 </div>
+<script>
+(function () {
+  var q = document.getElementById('q'), count = document.getElementById('count'), none = document.getElementById('none');
+  var all = count.textContent;
+  q.addEventListener('input', function () {
+    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+    document.querySelectorAll('.cat').forEach(function (sec) {
+      var n = 0;
+      sec.querySelectorAll('.book').forEach(function (b) {
+        var hit = words.every(function (w) { return b.dataset.q.indexOf(w) !== -1; });
+        b.hidden = !hit; if (hit) n++;
+      });
+      sec.hidden = n === 0; shown += n;
+    });
+    count.textContent = words.length ? shown + (shown === 1 ? ' book matches' : ' books match') : all;
+    none.hidden = shown !== 0;
+  });
+})();
+</script>
 </body>
 </html>
