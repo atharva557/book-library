@@ -90,12 +90,12 @@ footer p{margin:4px 0}
 </header>
 <div class="tools">
   <input class="search" id="q" type="search" placeholder="Search by title, subject or author" aria-label="Search books" autocomplete="off">
-  <nav class="chips" aria-label="Categories"><a class="chip" href="#cat-ai-and-machine-learning">AI and machine learning <span>2</span></a><a class="chip" href="#cat-data-and-statistics">Data and statistics <span>1</span></a></nav>
-  <p class="count" id="count" aria-live="polite">3 books in 2 categories</p>
+  <nav class="chips" aria-label="Categories"><a class="chip" href="#cat-ai-and-machine-learning">AI and machine learning <span>6</span></a><a class="chip" href="#cat-computer-science">Computer science <span>1</span></a><a class="chip" href="#cat-data-and-statistics">Data and statistics <span>1</span></a></nav>
+  <p class="count" id="count" aria-live="polite">8 books in 3 categories</p>
 </div>
 <main>
     <section class="cat" id="cat-ai-and-machine-learning">
-      <h2>AI and machine learning <span class="n">2</span></h2>
+      <h2>AI and machine learning <span class="n">6</span></h2>
       <article class="book" data-q="ai agents from zero what an agent really is, how the loop works, and how to build one that does not fall over. no background needed. ai agents and llm applications ai and machine learning for work atharva557 ai agents what is an ai agent? from a chatbot that answers, to a system that acts: the one idea that separates an agent from everything else. the brain: what a language model gives you (and what it doesn&#x27;t) tokens, context windows and why a model has no memory of its own: the facts every agent builder must know. hands: tools and function calling how a model that only writes text gets to search, calculate and change things: the tool-use handshake. the loop: think, act, observe the few lines of code at the heart of every agent, how it knows when to stop, and what a long run really costs. workflows or agents? five patterns to know most useful ai systems are not free-roaming agents. learn the five workflow patterns and how to choose. memory: managing the context window an agent&#x27;s quality depends on what is on its desk. learn context engineering: compaction, notes, and fetching just in time. plugging in the world: the model context protocol mcp is a common plug for connecting agents to tools and data. learn the roles, the three building blocks and what to watch out for. teams of agents when one agent is not enough: sub-agents, clean windows, and why more agents is often not better. when agents go wrong: reliability and safety errors compound, tool output can lie, and some actions cannot be undone. how to build agents you can trust with real work. build your first agent put it all together: a step-by-step path from one prompt to a small, safe, tested agent, and where to go next.">
         <a class="cover cover-modern" href="books/ai-agents/" tabindex="-1" aria-hidden="true">
           <span class="c-title"><span><span class="hl">AI Agents from Zero</span></span></span>
@@ -110,6 +110,34 @@ footer p{margin:4px 0}
           </div>
         </div>
       </article>
+      <article class="book" data-q="ai security: prompt injection, jailbreaks and defences why llm apps can be tricked, what attackers actually do, and how to build systems that stay safe anyway. security of llm applications ai and machine learning for work atharva557 ai security why llm apps are attackable instructions and data travel in one channel, so anything the model reads can try to give it orders. direct prompt injection the user types the attack themselves: override the rules, hijack the task, or make the bot reveal its prompt. indirect prompt injection the attacker never talks to your bot. they plant instructions in a page, email, file or tool result that the bot reads later. jailbreaks and why safety training is not a security boundary jailbreaks talk the model out of its safety behaviour. they keep working in new forms, so never let refusal be your only control. data leakage: prompts, training data, rag and pii what the model can see, it can be made to say. keep secrets out of prompts and enforce access before retrieval. attacks on agents and tools give a model tools and an injection becomes an action. learn excessive agency, confused deputies and tool poisoning. defences in layers no single control stops injection. combine least privilege, separation, output handling, approvals, allow-lists and monitoring. testing and red-teaming llm apps turn attacks into a repeatable test set, measure success rates honestly, and keep re-testing after every change.">
+        <a class="cover cover-library" href="books/ai-security/" tabindex="-1" aria-hidden="true">
+          <span class="c-title"><span><span class="hl">AI Security: Prompt Injection, Jailbreaks and Defences</span></span></span>
+        </a>
+        <div class="info">
+          <h3><a href="books/ai-security/">AI Security: Prompt Injection, Jailbreaks and Defences</a></h3>
+          <p class="sub">Why LLM apps can be tricked, what attackers actually do, and how to build systems that stay safe anyway.</p>
+          <p class="meta">For work · 8 chapters · about 3 h · 24 examples · 40 questions · by <a href="https://github.com/atharva557">@atharva557</a></p>
+          <div class="actions">
+            <a class="btn pri" href="books/ai-security/">Read</a>
+            <a class="btn" href="books/ai-security/index.html" download="AI-Security-Prompt-Injection-Jailbreaks-and-Defences.html">Download <span class="kb">(261 KB)</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="book" data-q="how ai makes images and video from pixels to diffusion to moving pictures: a friendly tour, no maths beyond school level needed. artificial intelligence ai and machine learning for interest atharva557 ai images video pictures are just numbers before a computer can make a picture, it has to see a picture as a big grid of numbers. here is how that works. learning what pictures look like a generative model learns the pattern behind many examples so that it can invent new ones. we meet the idea, and an older rival of diffusion called gans. diffusion: learning to remove noise the big idea behind most modern image and video generators: destroy pictures with noise, and teach a network to undo the damage one small step at a time. how your words steer the picture left alone, a diffusion model makes a random picture. text encoders, cross-attention and guidance turn your sentence into a direction. working in a smaller space making pictures pixel by pixel is expensive. latent diffusion squeezes the picture into a tiny summary, does the work there, and expands it at the end. from pictures to moving pictures a video is a stack of pictures over time. the new difficulty is making the frames agree with each other. editing and control generating from scratch is only one use. the same model can start from your picture, fill in a gap, or follow a sketch. limits, risks and knowing what is real these tools are impressive and also fallible. this chapter looks at where they fail, why, and the efforts to label what is ai-made.">
+        <a class="cover cover-modern" href="books/ai-images-video/" tabindex="-1" aria-hidden="true">
+          <span class="c-title"><span><span class="hl">How AI Makes Images and Video</span></span></span>
+        </a>
+        <div class="info">
+          <h3><a href="books/ai-images-video/">How AI Makes Images and Video</a></h3>
+          <p class="sub">From pixels to diffusion to moving pictures: a friendly tour, no maths beyond school level needed.</p>
+          <p class="meta">For interest · 8 chapters · about 2 h · 24 examples · 43 questions · by <a href="https://github.com/atharva557">@atharva557</a></p>
+          <div class="actions">
+            <a class="btn pri" href="books/ai-images-video/">Read</a>
+            <a class="btn" href="books/ai-images-video/index.html" download="How-AI-Makes-Images-and-Video.html">Download <span class="kb">(249 KB)</span></a>
+          </div>
+        </div>
+      </article>
       <article class="book" data-q="how large language models work from next-word prediction to chat assistants: tokens, embeddings, attention, training, sampling and the limits, with things to play with on every page. artificial intelligence ai and machine learning for interest atharva557 how llms work predicting the next token the one job every llm does: look at the text so far and give a probability for what comes next. everything else is built on repeating that. tokens: cutting text into pieces models read numbers, not letters. tokenizers such as byte pair encoding cut text into common pieces and give each piece an id. embeddings: meaning as a direction each token id is swapped for a long list of numbers, a vector. training arranges these vectors so that similar meanings point in similar directions. self-attention: tokens talking to each other attention lets every token gather information from the other tokens, weighted by how relevant they are. it is the idea that made transformers work. the transformer block and the residual stream a transformer is the same block stacked many times: attention moves information between tokens, an mlp processes each token, and a residual stream carries everything upward. pretraining: learning from next-token mistakes a model learns by guessing the next token across trillions of examples and nudging its parameters after every mistake. scaling laws tell us how loss falls as models, data and compute grow. decoding: from scores to words the model gives a probability for every token; a decoding strategy picks one. temperature, top-k and top-p decide whether the text is safe and repetitive or varied and surprising. from text predictor to helpful assistant a pretrained model only continues text. fine-tuning on examples and on human preferences (rlhf, dpo) turns it into an assistant that follows instructions. context windows and prompting everything a model knows about your task has to fit in its context window. what you put there, and where, decides how well it does: examples, step-by-step reasoning, retrieved documents. hallucinations and other limits models can produce fluent, confident text that is false. knowing why, from the training objective to tokens and knowledge cutoffs, tells you how to use them safely.">
         <a class="cover cover-notebook" href="books/how-llms-work/" tabindex="-1" aria-hidden="true">
           <span class="c-title"><span><span class="hl">How Large Language Models Work</span></span></span>
@@ -121,6 +149,51 @@ footer p{margin:4px 0}
           <div class="actions">
             <a class="btn pri" href="books/how-llms-work/">Read</a>
             <a class="btn" href="books/how-llms-work/index.html" download="How-Large-Language-Models-Work.html">Download <span class="kb">(353 KB)</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="book" data-q="retrieval-augmented generation (rag) from embeddings to production: how to build, tune, evaluate and explain rag systems, with python you can run. applied ai / llm engineering ai and machine learning  atharva557 rag what rag is and why it exists a language model plus a search step: look things up first, then answer from what you found. embeddings and similarity turn text into vectors so that similar meanings land close together, then measure closeness with cosine similarity. chunking documents cut documents into retrievable pieces: big enough to make sense alone, small enough to be precise. keyword search: tf-idf and bm25 the classic search-engine score: reward rare query words that appear often in a document, without letting long documents cheat. vector search and ann indexes finding the nearest vectors among millions, fast: brute force, hnsw graphs, ivf clusters and compressed codes. hybrid search and reranking combine keyword and vector results with reciprocal rank fusion, then let a slower, smarter model reorder the best candidates. prompting and generation turn retrieved chunks into an answer: a grounded prompt, a token budget, smart ordering and citations, plus a complete mini rag in python. better retrieval: query and index tricks fix the question before you search (rewriting, multi-query, hyde) and fix the chunks before you index them (contextual retrieval, parent–child). evaluating rag measure retrieval (did we find the right chunks?) and generation (is the answer faithful and relevant?) separately, so you know what to fix. production, security and agentic rag keep it fresh, fast, safe and debuggable, and know where rag is heading: agents that decide when and what to retrieve.">
+        <a class="cover cover-modern" href="books/rag/" tabindex="-1" aria-hidden="true">
+          <span class="c-title"><span><span class="hl">Retrieval-Augmented Generation (RAG)</span></span></span>
+        </a>
+        <div class="info">
+          <h3><a href="books/rag/">Retrieval-Augmented Generation (RAG)</a></h3>
+          <p class="sub">From embeddings to production: how to build, tune, evaluate and explain RAG systems, with Python you can run.</p>
+          <p class="meta">10 chapters · about 5 h · 30 examples · 71 questions · by <a href="https://github.com/atharva557">@atharva557</a></p>
+          <div class="actions">
+            <a class="btn pri" href="books/rag/">Read</a>
+            <a class="btn" href="books/rag/index.html" download="Retrieval-Augmented-Generation-RAG.html">Download <span class="kb">(358 KB)</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="book" data-q="small and on-device ai: running models on your phone and laptop how a model with billions of numbers gets squeezed into your pocket, and how to choose one. machine learning in practice ai and machine learning for interest atharva557 on device ai why run ai on your own device? the four big reasons people want a model on their own phone or laptop (privacy, cost, speed, offline use), and the honest reasons they sometimes should not. what makes a model big? parameters and bytes a model is a giant list of numbers. counting them and their bytes tells you, with simple arithmetic, whether a model fits on your device. quantisation: fewer bits per weight rounding every weight to a coarser grid shrinks a model 2 to 8 times. what do we lose, why does it work so well, and what are those gguf files? distillation and small language models instead of squeezing a big model, teach a small one to imitate it. how a student model learns from a teacher&#x27;s soft answers. pruning and efficient architectures cutting weights away (pruning), waking only part of the model per token (mixture of experts), and sharing attention notes (multi-query and grouped-query attention). the hardware: why memory bandwidth is the real limit cpus, gpus and npus, and the surprising fact that generating text is limited more by how fast memory can feed the chip than by how fast the chip can calculate. running a model yourself what actually happens when you run a local model, the tools people use (llama.cpp, ollama, desktop apps and phone apps), and safe example commands. trade-offs: choosing a model quality, size and speed pull in different directions. a practical way to choose, and why benchmark scores must be read with care.">
+        <a class="cover cover-notebook" href="books/on-device-ai/" tabindex="-1" aria-hidden="true">
+          <span class="c-title"><span><span class="hl">Small and On-Device AI: Running Models on Your Phone and Laptop</span></span></span>
+        </a>
+        <div class="info">
+          <h3><a href="books/on-device-ai/">Small and On-Device AI: Running Models on Your Phone and Laptop</a></h3>
+          <p class="sub">How a model with billions of numbers gets squeezed into your pocket, and how to choose one.</p>
+          <p class="meta">For interest · 8 chapters · about 3 h · 24 examples · 41 questions · by <a href="https://github.com/atharva557">@atharva557</a></p>
+          <div class="actions">
+            <a class="btn pri" href="books/on-device-ai/">Read</a>
+            <a class="btn" href="books/on-device-ai/index.html" download="Small-and-On-Device-AI-Running-Models-on-Your-Phone-and-Laptop.html">Download <span class="kb">(249 KB)</span></a>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section class="cat" id="cat-computer-science">
+      <h2>Computer science <span class="n">1</span></h2>
+      <article class="book" data-q="git and github from zero a practical guide: save your work, work in parallel, undo mistakes, and collaborate on github. software tools computer science for work atharva557 git github what git and github are the problem version control solves, why git and github are two different things, and the vocabulary you will use all book long. install git and make your first repository install git, tell it who you are, and turn an ordinary folder into a repository. saving work: working folder, staging area, commits the mental model that makes git click: three places your changes travel through, and the three commands that move them. reading history: log, diff and .gitignore see what happened (log), see what changed (diff, show), and tell git which files to ignore. undoing mistakes safely match the mistake to the right tool: restore, amend, reset, revert, and reflog as the safety net. branches: parallel lines of work a branch is just a label on a commit. that tiny idea is why branching in git is instant and why you should use it for everything. merging branches and fixing conflicts bring finished work back together: fast-forward and three-way merges, and what to do when git says conflict. remotes: clone, fetch, pull and push how your repository talks to another copy: the four commands you will run every day with github. putting your project on github create a repository on github, connect your local project to it, and sign in safely with a token or an ssh key. collaborating: pull requests, issues and forks the github workflow that nearly every team uses: a branch, a pull request, a review, a merge. power tools: stash, rebase, cherry-pick and tags four tools that make daily work smoother: park unfinished work, tidy history, copy one commit, and mark releases. good habits, automation and a troubleshooting kit commit messages people thank you for, a first github actions workflow, and a &quot;what do i do when...&quot; table for the mistakes everybody makes.">
+        <a class="cover cover-modern" href="books/git-github/" tabindex="-1" aria-hidden="true">
+          <span class="c-title"><span><span class="hl">Git and GitHub from Zero</span></span></span>
+        </a>
+        <div class="info">
+          <h3><a href="books/git-github/">Git and GitHub from Zero</a></h3>
+          <p class="sub">A practical guide: save your work, work in parallel, undo mistakes, and collaborate on GitHub.</p>
+          <p class="meta">For work · 12 chapters · about 4 h · 44 examples · 108 questions · by <a href="https://github.com/atharva557">@atharva557</a></p>
+          <div class="actions">
+            <a class="btn pri" href="books/git-github/">Read</a>
+            <a class="btn" href="books/git-github/index.html" download="Git-and-GitHub-from-Zero.html">Download <span class="kb">(398 KB)</span></a>
           </div>
         </div>
       </article>
