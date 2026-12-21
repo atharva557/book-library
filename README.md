@@ -51,3 +51,7 @@ No time to make one? **[Request a book](https://github.com/atharva557/book-libra
 ## Found a mistake?
 
 The books are written with AI from the sources each one cites, so they can contain mistakes. If you find one, [report it](https://github.com/atharva557/book-library/issues/new?template=mistake.yml) with the book, the chapter and what's wrong.
+
+## License
+
+Everything here is shared under [Creative Commons Attribution 4.0](LICENSE) (CC BY 4.0). You may read, copy, share, translate and adapt the books, for any purpose, as long as you credit the book's author (the person named on it in the library) and link to the license.

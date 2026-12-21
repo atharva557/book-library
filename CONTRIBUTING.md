@@ -55,6 +55,8 @@ You don't need to write a title or description: the library reads those from the
 
 GitHub makes a copy of the library under your account and opens a pull request for you. If you know git, you can also fork the repo and push a branch as usual.
 
+By adding a book, you agree to share it under the library's license, [CC BY 4.0](LICENSE): anyone may copy, share and adapt it, as long as they credit you.
+
 ## 4. The automatic check
 
 A check runs on your pull request within a minute. If it shows a red ✗, click **Details** to see what to fix; the messages say what's wrong in plain words. The usual ones:
