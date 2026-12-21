@@ -19,6 +19,9 @@ BOOKS = os.path.join(HERE, 'books')
 SITE = 'https://atharva557.github.io/book-library/'
 REPO = 'https://github.com/atharva557/book-library'
 SKILL_URL = 'https://github.com/atharva557/teach-me-everything'
+# GoatCounter site code (the "xyz" in xyz.goatcounter.com). It counts visits to this directory page and clicks
+# on Read and Download, with no cookies. Leave it empty for no counter. Books themselves never get one.
+GOATCOUNTER = 'atharva55'
 PURPOSE = {'exam': 'Exam prep', 'course': 'Course', 'interest': 'For interest', 'work': 'For work'}
 LOOKS = ('modern', 'notebook', 'library')
 MAX_MB = 10
@@ -141,23 +144,29 @@ def facts(item):
     }
 
 
+def clicks(name):
+    """Tag a link so GoatCounter counts clicks on it as the event `name` (nothing when the counter is off)."""
+    return f' data-goatcounter-click="{esc(name)}"' if GOATCOUNTER else ''
+
+
 def row(f):
     href = f"books/{f['folder']}/"
+    read, dl = clicks(f"read/{f['folder']}"), clicks(f"download/{f['folder']}")
     # search covers chapter titles and the folder name too, so 'dbms' or 'normalisation' finds the right book
     search = ' '.join([f['title'], f['subtitle'], f['subject'], f['category'], f['purpose'], f['author'], f['folder'].replace('-', ' '), f['chapters']]).lower()
     meta = ' · '.join(x for x in [f['purpose'], f['length'], f['time'], f"{f['examples']} examples", f"{f['questions']} questions"] if x)
     return f"""
       <article class="book" data-q="{esc(search)}">
-        <a class="cover cover-{f['look']}" href="{esc(href)}" tabindex="-1" aria-hidden="true">
+        <a class="cover cover-{f['look']}" href="{esc(href)}" tabindex="-1" aria-hidden="true"{read}>
           <span class="c-title"><span><span class="hl">{esc(f['title'])}</span></span></span>
         </a>
         <div class="info">
-          <h3><a href="{esc(href)}">{esc(f['title'])}</a></h3>
+          <h3><a href="{esc(href)}"{read}>{esc(f['title'])}</a></h3>
           <p class="sub">{esc(short(f['subtitle'], 170))}</p>
           <p class="meta">{esc(meta)} · by <a href="https://github.com/{esc(f['author'])}">@{esc(f['author'])}</a></p>
           <div class="actions">
-            <a class="btn pri" href="{esc(href)}">Read</a>
-            <a class="btn" href="{esc(href)}index.html" download="{esc(f['file'])}">Download <span class="kb">({f['size'] / 1024:.0f} KB)</span></a>
+            <a class="btn pri" href="{esc(href)}"{read}>Read</a>
+            <a class="btn" href="{esc(href)}index.html" download="{esc(f['file'])}"{dl}>Download <span class="kb">({f['size'] / 1024:.0f} KB)</span></a>
           </div>
         </div>
       </article>"""
@@ -291,9 +300,9 @@ footer p{margin:4px 0}
 </main>
 <footer>
   <p>Books are made with <a href="__SKILL__">teach-me-everything</a>, a Claude skill, and added by the people named on each one. <a href="__REPO__">Source on GitHub</a>.</p>
-  <p>The books are written with AI from the sources each one cites. They can contain mistakes, so check anything important against those sources, and <a href="__REPO__/issues/new?template=mistake.yml">report a mistake</a> if you find one.</p>
+  <p>The books are written with AI from the sources each one cites. They can contain mistakes, so check anything important against those sources, and <a href="__REPO__/issues/new?template=mistake.yml">report a mistake</a> if you find one.</p>__COUNTER_NOTE__
 </footer>
-</div>
+</div>__COUNTER__
 <script>
 (function () {
   var q = document.getElementById('q'), count = document.getElementById('count'), none = document.getElementById('none');
@@ -348,10 +357,18 @@ def main():
         sys.exit(f'{len(errors)} problem(s). See CONTRIBUTING.md.')
     if a.check:
         print(f'All {len(items)} book(s) look good.'); return
+    if GOATCOUNTER and not SLUG.match(GOATCOUNTER):
+        sys.exit(f'GOATCOUNTER must be just the site code, like "book-library", not {GOATCOUNTER!r}')
     groups = grouped(items)
     n = len(items)
     chips, sections = directory_html(groups)
-    page = (PAGE.replace('__CHIPS__', chips).replace('__SECTIONS__', sections).replace('__SKILL__', SKILL_URL)
+    counter = note = ''
+    if GOATCOUNTER:
+        counter = f'\n<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
+        note = ('\n  <p>This page counts visits and clicks with <a href="https://www.goatcounter.com/">GoatCounter</a>: '
+                'no cookies and no personal data. The books themselves count nothing.</p>')
+    page = (PAGE.replace('__COUNTER_NOTE__', note).replace('__COUNTER__', counter)
+                .replace('__CHIPS__', chips).replace('__SECTIONS__', sections).replace('__SKILL__', SKILL_URL)
                 .replace('__REPO__', REPO)
                 .replace('__COUNT__', f'{n} book{"" if n == 1 else "s"} in {len(groups)} categor{"y" if len(groups) == 1 else "ies"}'))
     open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8', newline='\n').write(page)
