@@ -286,6 +286,7 @@ footer p{margin:4px 0}
   <h1>Study library</h1>
   <p>A free directory of interactive study books, grouped by subject. Each book has explanations at three levels, worked examples, quizzes and flashcards, and is a single HTML file you can read here, keep or send to a friend. Anyone can add a book.</p>
   <div class="actions">
+    <a class="btn pri" href="__SKILL__#install"__MAKE_TOP__>Make your own book</a>
     <a class="btn" href="__REPO__/blob/main/CONTRIBUTING.md">Add a book</a>
     <a class="btn" href="__REPO__/issues/new?template=book-request.yml">Request a book</a>
   </div>
@@ -296,7 +297,7 @@ footer p{margin:4px 0}
   <p class="count" id="count" aria-live="polite">__COUNT__</p>
 </div>
 <main>__SECTIONS__
-  <p class="none" id="none" hidden>No books match your search. <a href="__REPO__/issues/new?template=book-request.yml">Request one</a>.</p>
+  <p class="none" id="none" hidden>No book on this yet. <a href="__SKILL__#install"__MAKE_EMPTY__><b>Make it yourself with Claude</b></a>: give it the topic or your own notes and slides, and it writes a book like these. Or <a href="__REPO__/issues/new?template=book-request.yml">request one</a>.</p>
 </main>
 <footer>
   <p>Books are made with <a href="__SKILL__">teach-me-everything</a>, a Claude skill, and added by the people named on each one. <a href="__REPO__">Source on GitHub</a>.</p>
@@ -368,6 +369,7 @@ def main():
         note = ('\n  <p>This page counts visits and clicks with <a href="https://www.goatcounter.com/">GoatCounter</a>: '
                 'no cookies and no personal data. The books themselves count nothing.</p>')
     page = (PAGE.replace('__COUNTER_NOTE__', note).replace('__COUNTER__', counter)
+                .replace('__MAKE_TOP__', clicks('make-your-own/top')).replace('__MAKE_EMPTY__', clicks('make-your-own/search'))
                 .replace('__CHIPS__', chips).replace('__SECTIONS__', sections).replace('__SKILL__', SKILL_URL)
                 .replace('__REPO__', REPO)
                 .replace('__COUNT__', f'{n} book{"" if n == 1 else "s"} in {len(groups)} categor{"y" if len(groups) == 1 else "ies"}'))

@@ -108,6 +108,9 @@ a.chip:hover{border-color:var(--accent)}
 #nav .n{flex:none;min-width:22px;color:var(--faint);font-variant-numeric:tabular-nums}
 #nav .ck{margin-left:auto;color:var(--ok);flex:none}
 #nav input{margin:4px 0 6px;min-height:36px}
+#nav .credit{margin:22px 10px 0;padding-top:12px;border-top:1px solid var(--line);font-size:.8rem;line-height:1.45;color:var(--faint)}
+#nav .credit a{display:inline;padding:0;color:var(--accent);font-size:inherit;text-decoration:underline}
+.credit-card{margin-top:28px}
 main{padding:18px clamp(14px,4vw,44px) 80px;max-width:980px;width:100%}
 main:focus{outline:none}
 #scrim{display:none}
@@ -549,7 +552,9 @@ function svgEl(tag, attrs) { const e = document.createElementNS(SVGNS, tag); for
 let BOOK;
 try { BOOK = JSON.parse($('#book-data').textContent); }
 catch (e) { document.body.innerHTML = '<p style="padding:2em;font:16px system-ui">This study book has no content yet. Build it with <code>scripts/build.py</code>.</p>'; return; }
-const F = Object.assign({levels:true,examples:true,stepByStep:true,linking:true,patterns:true,interactives:true,quizzes:true,flashcards:true,test:true,glance:true,citations:true,map:true,wordsToggle:true}, BOOK.features || {});
+const F = Object.assign({levels:true,examples:true,stepByStep:true,linking:true,patterns:true,interactives:true,quizzes:true,flashcards:true,test:true,glance:true,citations:true,map:true,wordsToggle:true,credit:true}, BOOK.features || {});
+const CREDIT_URL = 'https://github.com/atharva557/teach-me-everything#install';
+const creditLink = text => '<a href="' + CREDIT_URL + '" target="_blank" rel="noopener">' + text + '</a>';
 const LEVELS = F.levels ? (BOOK.levels || ['simple','detailed','eli5']) : ['simple'];
 const LEVEL_NAMES = {simple:'Simple', detailed:'Detailed', eli5:'ELI5'};
 const UNIT = String((BOOK.meta || {}).unitName || 'Chapter').trim() || 'Chapter', UNITS = /s$/i.test(UNIT) ? UNIT : UNIT + 's', unit = UNIT.toLowerCase();
@@ -1144,6 +1149,7 @@ function navHTML(active) {
   if (F.glance) x += a('#glance', '<span class="n">👁</span><span>' + PUR.glance + '</span>', active === 'glance');
   if (F.patterns) x += a('#patterns', '<span class="n">🔁</span><span>Patterns &amp; tricks</span>', active === 'patterns');
   if (F.citations && SOURCES.length) x += a('#sources', '<span class="n">📚</span><span>Sources</span>', active === 'sources');
+  if (F.credit) x += '<p class="credit">Made with ' + creditLink('teach-me-everything') + '. Make your own book from any topic or your own slides.</p>';
   return x;
 }
 function setNav(active) {
@@ -1199,6 +1205,7 @@ function viewHome() {
   if (m.howTo !== false) x += '<details class="more blk"><summary>How to use this book</summary><ul><li><b>Pick a level</b> at the top: Simple, Detailed (every step explained) or ELI5 (analogies, no jargon).</li><li>Each ' + unit + ' has explanations, ' + (F.examples ? 'solved examples (try them first!), ' : '') + (F.quizzes ? 'a practice quiz, ' : '') + 'and key points.</li>' + (F.linking ? '<li>Blue chips like “Uses → ' + UNIT + ' 1” link to earlier ideas a step depends on.</li>' : '') + '<li>Tap any formula to see it written in words.</li>' + (F.flashcards ? '<li>Flashcards repeat the cards you find hard more often.</li>' : '') + (F.test ? '<li>Test mode is timed and gives a topic-by-topic report.</li>' : '') + '</ul></details>';
   x += '<h2>Contents</h2><ol class="toc">' + TOPICS.map(t => { const qs = QUIZ.filter(q => q.topic === t.id), a2 = qs.filter(q => S.qstats[q.qid]), ok = a2.filter(q => S.qstats[q.qid].ok); return '<li><a href="#t-' + t.id + '"><span class="tn">' + t.num + '</span><span><span class="trow"><b>' + esc(t.title) + '</b><i class="dots"></i><span class="tm">' + (S.done.has(t.id) ? '<span class="done">✓ done</span>' : (t.minutes ? t.minutes + ' min' : '')) + '</span></span>' + (t.summary ? '<small>' + mdi(t.summary) + '</small>' : '') + (a2.length ? '<small>Quiz: ' + ok.length + '/' + qs.length + ' correct</small>' : '') + '</span></a></li>'; }).join('') + '</ol>';
   if (F.map && TOPICS.length > 2 && TOPICS.some(t => t.uses.length)) x += '<h2>How the ' + esc(UNITS.toLowerCase()) + ' connect</h2><p class="small muted">An arrow means the later ' + unit + ' uses the earlier one. Tap one to open it.</p><div class="map">' + topicMap() + '</div>';
+  if (F.credit) x += '<div class="card credit-card"><b>Want a book like this on your own topic?</b><p class="small muted" style="margin:4px 0 10px">This book was made with teach-me-everything, a free Claude skill. Give it any topic, or your own notes and slides, and it writes a book like this one.</p>' + creditLink('Make your own book →').replace('<a ', '<a class="btn" ') + '</div>';
   v.innerHTML = x; const host = $('.lvl-narrow-host', v); if (host && levelSeg()) host.append(levelSeg()); return v;
 }
 function topicMap() {
@@ -1304,7 +1311,7 @@ function testConfig() {
     {name: 'Section B · Numerical', types: ['numeric'], count: Math.min(5, has(['numeric'])), marks: 2, negative: 0},
     {name: 'Section C · Written', types: ['short'], count: Math.min(3, has(['short'])), marks: 5, negative: 0}].filter(s => s.count > 0);
   const dur = T.durationMin || Math.max(5, Math.round(sections.reduce((a, s) => a + s.count * ({mcq: 1, multi: 1.5, numeric: 3, short: 7}[s.types[0]] || 2), 0)));
-  return {title: T.title || (T.pattern === 'custom' ? 'Practice exam (your exam pattern)' : 'Practice test'), pattern: T.pattern || 'default', instructions: T.instructions || [], sections, durationMin: dur, timer: T.timer !== false};
+  return {title: T.title || (T.pattern === 'custom' ? 'Practice exam (your exam pattern)' : 'Practice test'), pattern: T.pattern || 'default', label: T.label || '', instructions: T.instructions || [], sections, durationMin: dur, timer: T.timer !== false};
 }
 function buildTest(cfg) {
   const used = new Set(); const secs = cfg.sections.map(s => {
@@ -1333,7 +1340,7 @@ function viewTest() {
   v.append(liveScreen(run)); return v;
   function setupScreen() {
     const hist = store.get('tests', []);
-    let x = '<h1>Test mode</h1><p class="lead">' + esc(cfg.title) + '</p><div class="card"><div class="spread"><b>Paper pattern</b><span class="chip ' + (cfg.pattern === 'custom' ? 'acc' : '') + '">' + (cfg.pattern === 'custom' ? 'Matches your exam' : 'Balanced default') + '</span></div><div class="tw"><table class="t" style="margin-top:8px"><thead><tr><th>Section</th><th>Questions</th><th>Marks each</th><th>Wrong answer</th></tr></thead><tbody>' +
+    let x = '<h1>Test mode</h1><p class="lead">' + esc(cfg.title) + '</p><div class="card"><div class="spread"><b>Paper pattern</b><span class="chip ' + (cfg.pattern === 'custom' ? 'acc' : '') + '">' + esc(cfg.label || (cfg.pattern === 'custom' ? 'Matches your exam' : 'Balanced default')) + '</span></div><div class="tw"><table class="t" style="margin-top:8px"><thead><tr><th>Section</th><th>Questions</th><th>Marks each</th><th>Wrong answer</th></tr></thead><tbody>' +
       cfg.sections.map(s => { const avail = QUIZ.filter(q => (s.types || []).includes(q.q.type) && (!s.topics || s.topics.includes(q.topic))).length; return '<tr><td>' + esc(s.name) + '</td><td>' + Math.min(s.count, avail) + (avail < s.count ? ' <span class="small muted">(of ' + s.count + ' wanted)</span>' : '') + '</td><td>' + (s.marks || 1) + '</td><td>' + (s.negative ? '−' + s.negative : '0') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
       '<p><b>Time:</b> ' + cfg.durationMin + ' minutes' + (cfg.timer ? '' : ' (untimed)') + '</p><ul class="small">' + cfg.instructions.map(i => '<li>' + mdi(i) + '</li>').join('') + '<li>No hints or explanations until you submit. Questions are drawn at random, so every attempt is different.</li><li>Use “Mark for review” to come back to a question. Written answers are self-marked against a model answer after you submit.</li></ul>' +
       '<label class="row small"><input type="checkbox" id="untimed"> Practise without the timer</label><div class="row" style="margin-top:12px"><button class="btn pri" id="startT" type="button">Start test</button></div></div>';
