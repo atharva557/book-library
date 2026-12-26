@@ -9,7 +9,7 @@ Every book is a single HTML file that works on a phone or a PC. Each has explana
 ## Books
 
 <!-- BOOKS:START -->
-10 books in 3 categories. Search them on the [library page](https://atharva557.github.io/book-library/).
+11 books in 4 categories. Search them on the [library page](https://atharva557.github.io/book-library/).
 
 ### AI and machine learning
 
@@ -35,6 +35,12 @@ Every book is a single HTML file that works on a phone or a PC. Each has explana
 | Book | Purpose | Length | Read | Added by |
 |---|---|---|---|---|
 | **Statistics You Actually Use**<br>Averages, probability and spotting misleading graphs: the parts of statistics that show up in the news, at the doctor's… | For interest | 9 chapters | [Read online](https://atharva557.github.io/book-library/books/stats-you-actually-use/) · [HTML file](https://github.com/atharva557/book-library/blob/main/books/stats-you-actually-use/index.html) | [@atharva557](https://github.com/atharva557) |
+
+### Science and engineering
+
+| Book | Purpose | Length | Read | Added by |
+|---|---|---|---|---|
+| **Quantum Physics for Everyone**<br>The strangest true story in science, told with everyday words, hands-on simulations and almost no maths. | For interest | 11 chapters | [Read online](https://atharva557.github.io/book-library/books/quantum-physics-for-everyone/) · [HTML file](https://github.com/atharva557/book-library/blob/main/books/quantum-physics-for-everyone/index.html) | [@atharva557](https://github.com/atharva557) |
 <!-- BOOKS:END -->
 
 ## Add a book
