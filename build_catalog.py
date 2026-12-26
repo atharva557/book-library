@@ -36,7 +36,8 @@ DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 DATA = re.compile(r'<script id="book-data" type="application/json">(.*?)</script>', re.S)
 EXTERNAL = re.compile(r'<(script|link|iframe|img|object|embed|audio|video|source|form)\b[^>]*?\b(src|href|data|action)\s*=\s*["\']?(https?:)?//([^/"\'\s>]+)', re.I)
 RISKY = [(re.compile(p), name) for p, name in (
-    (r'(?<![\w$.])fetch\s*\(|\b(?:window|self|globalThis)\.fetch\b', 'fetch() (network request)'),
+    # KaTeX, inside books made with v1.3 or later, defines its own method: fetch(){...}. That is not a call.
+    (r'(?<![\w$.])fetch\s*\((?!\s*\)\s*\{)|\b(?:window|self|globalThis)\.fetch\b', 'fetch() (network request)'),
     (r'\bXMLHttpRequest\b', 'XMLHttpRequest (network request)'),
     (r'\bWebSocket\b', 'WebSocket (network connection)'),
     (r'\bsendBeacon\b', 'sendBeacon (network request)'),
