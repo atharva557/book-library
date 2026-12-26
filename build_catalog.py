@@ -155,7 +155,9 @@ def row(f):
     read, dl = clicks(f"read/{f['folder']}"), clicks(f"download/{f['folder']}")
     # search covers chapter titles and the folder name too, so 'dbms' or 'normalisation' finds the right book
     search = ' '.join([f['title'], f['subtitle'], f['subject'], f['category'], f['purpose'], f['author'], f['folder'].replace('-', ' '), f['chapters']]).lower()
-    meta = ' · '.join(x for x in [f['purpose'], f['length'], f['time'], f"{f['examples']} examples", f"{f['questions']} questions"] if x)
+    meta = ' · '.join(x for x in [f['purpose'], f['length'], f['time'],
+                                  f"{f['examples']} examples" if f['examples'] else '',  # a book without any says nothing
+                                  f"{f['questions']} questions" if f['questions'] else ''] if x)
     return f"""
       <article class="book" data-q="{esc(search)}">
         <a class="cover cover-{f['look']}" href="{esc(href)}" tabindex="-1" aria-hidden="true"{read}>
