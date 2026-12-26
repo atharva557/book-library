@@ -9,7 +9,7 @@ Every book is a single HTML file that works on a phone or a PC. Each has explana
 ## Books
 
 <!-- BOOKS:START -->
-11 books in 4 categories. Search them on the [library page](https://atharva557.github.io/book-library/).
+12 books in 4 categories. Search them on the [library page](https://atharva557.github.io/book-library/).
 
 ### AI and machine learning
 
@@ -20,6 +20,7 @@ Every book is a single HTML file that works on a phone or a PC. Each has explana
 | **AI Security: Prompt Injection, Jailbreaks and Defences**<br>Why LLM apps can be tricked, what attackers actually do, and how to build systems that stay safe anyway. | For work | 8 chapters | [Read online](https://atharva557.github.io/book-library/books/ai-security/) · [HTML file](https://github.com/atharva557/book-library/blob/main/books/ai-security/index.html) | [@atharva557](https://github.com/atharva557) |
 | **How AI Makes Images and Video**<br>From pixels to diffusion to moving pictures: a friendly tour, no maths beyond school level needed. | For interest | 8 chapters | [Read online](https://atharva557.github.io/book-library/books/ai-images-video/) · [HTML file](https://github.com/atharva557/book-library/blob/main/books/ai-images-video/index.html) | [@atharva557](https://github.com/atharva557) |
 | **How Large Language Models Work**<br>From next-word prediction to chat assistants: tokens, embeddings, attention, training, sampling and the limits, with… | For interest | 10 chapters | [Read online](https://atharva557.github.io/book-library/books/how-llms-work/) · [HTML file](https://github.com/atharva557/book-library/blob/main/books/how-llms-work/index.html) | [@atharva557](https://github.com/atharva557) |
+| **Modern AI: A Timeline**<br>The labs, models, licences, breakthroughs and controversies, from ChatGPT on 30 November 2022 to 24 December 2026. | For interest | 5 chapters | [Read online](https://atharva557.github.io/book-library/books/modern-ai-timeline/) · [HTML file](https://github.com/atharva557/book-library/blob/main/books/modern-ai-timeline/index.html) | [@atharva557](https://github.com/atharva557) |
 | **Retrieval-Augmented Generation (RAG)**<br>From embeddings to production: how to build, tune, evaluate and explain RAG systems, with Python you can run. | For work | 10 chapters | [Read online](https://atharva557.github.io/book-library/books/rag/) · [HTML file](https://github.com/atharva557/book-library/blob/main/books/rag/index.html) | [@atharva557](https://github.com/atharva557) |
 | **Small and On-Device AI: Running Models on Your Phone and Laptop**<br>How a model with billions of numbers gets squeezed into your pocket, and how to choose one. | For interest | 8 chapters | [Read online](https://atharva557.github.io/book-library/books/on-device-ai/) · [HTML file](https://github.com/atharva557/book-library/blob/main/books/on-device-ai/index.html) | [@atharva557](https://github.com/atharva557) |
 
