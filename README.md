@@ -9,7 +9,7 @@ Every book is a single HTML file that works on a phone or a PC. Each has explana
 ## Books
 
 <!-- BOOKS:START -->
-13 books in 5 categories. Search them on the [library page](https://atharva557.github.io/book-library/).
+14 books in 5 categories. Search them on the [library page](https://atharva557.github.io/book-library/).
 
 ### AI and machine learning
 
@@ -30,6 +30,7 @@ Every book is a single HTML file that works on a phone or a PC. Each has explana
 |---|---|---|---|---|
 | **Database Management Systems**<br>Ten chapters from the ER model to crash recovery, with worked examples, interactive tools for keys, normal forms, B+… | Course | 10 chapters | [Read online](https://atharva557.github.io/book-library/books/dbms/) · [HTML file](https://github.com/atharva557/book-library/blob/main/books/dbms/index.html) | [@atharva557](https://github.com/atharva557) |
 | **Git and GitHub from Zero**<br>A practical guide: save your work, work in parallel, undo mistakes, and collaborate on GitHub. | For work | 12 chapters | [Read online](https://atharva557.github.io/book-library/books/git-github/) · [HTML file](https://github.com/atharva557/book-library/blob/main/books/git-github/index.html) | [@atharva557](https://github.com/atharva557) |
+| **UI/UX Design Basics**<br>A field guide to the doors, buttons and screens you use every day, and why some make you feel clever while others make… | For interest | 11 chapters | [Read online](https://atharva557.github.io/book-library/books/ui-ux-design-basics/) · [HTML file](https://github.com/atharva557/book-library/blob/main/books/ui-ux-design-basics/index.html) | [@atharva557](https://github.com/atharva557) |
 
 ### Data and statistics
 
