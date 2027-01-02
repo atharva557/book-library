@@ -9,7 +9,7 @@ Every book is a single HTML file that works on a phone or a PC. Each has explana
 ## Books
 
 <!-- BOOKS:START -->
-14 books in 5 categories. Search them on the [library page](https://atharva557.github.io/book-library/).
+15 books in 5 categories. Search them on the [library page](https://atharva557.github.io/book-library/).
 
 ### AI and machine learning
 
@@ -48,6 +48,7 @@ Every book is a single HTML file that works on a phone or a PC. Each has explana
 
 | Book | Purpose | Length | Read | Added by |
 |---|---|---|---|---|
+| **Phone Photography for Fun**<br>A friendly field guide to better pictures with the phone you already have. No gear, no jargon, no pressure. | For interest | 12 chapters | [Read online](https://atharva557.github.io/book-library/books/phone-photography/) · [HTML file](https://github.com/atharva557/book-library/blob/main/books/phone-photography/index.html) | [@atharva557](https://github.com/atharva557) |
 | **Ready About! Sailing for ASA 103**<br>Boat parts, types of sailboats, points of sail, heaving to, navigation and more, with Chesapeake Bay examples. | Course | 14 chapters | [Read online](https://atharva557.github.io/book-library/books/sailing-asa-103/) · [HTML file](https://github.com/atharva557/book-library/blob/main/books/sailing-asa-103/index.html) | [@david1dinan](https://github.com/david1dinan) |
 <!-- BOOKS:END -->
 
